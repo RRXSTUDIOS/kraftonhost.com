@@ -9,7 +9,7 @@
   <style>
     :root {
       --bg-dark: #090605;
-      --bg-panel: rgba(20, 13, 10, 0.72);
+      --bg-panel: rgba(20, 13, 10, 0.78);
       --orange-glow: #ff8c2b;
       --orange-bright: #ffb347;
       --orange-deep: #d95d10;
@@ -38,7 +38,6 @@
       background-attachment: fixed;
     }
 
-    /* Animated Star / Ember Background */
     #particles {
       position: fixed;
       top: 0;
@@ -52,15 +51,15 @@
     .container {
       position: relative;
       z-index: 1;
-      max-width: 1420px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 28px 24px 40px;
+      padding: 32px 24px 28px;
     }
 
     /* Main Layout */
     .hero-grid {
       display: grid;
-      grid-template-columns: 310px 1fr;
+      grid-template-columns: 300px 1fr;
       gap: 32px;
       align-items: start;
     }
@@ -69,19 +68,19 @@
     .sidebar {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 14px;
-      animation: fadeDown 0.8s ease forwards;
+      animation: fadeDown 0.7s ease forwards;
     }
 
     .logo-icon {
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       border-radius: 14px;
       border: 2px solid var(--orange-glow);
       background: radial-gradient(circle, rgba(255,140,43,0.28), rgba(15,8,4,0.9));
@@ -90,6 +89,7 @@
       justify-content: center;
       box-shadow: 0 0 24px rgba(255, 140, 43, 0.45);
       transition: transform 0.35s ease;
+      flex-shrink: 0;
     }
 
     .brand:hover .logo-icon {
@@ -98,8 +98,8 @@
 
     .brand-text h1 {
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.75rem;
-      line-height: 1.05;
+      font-size: 1.7rem;
+      line-height: 1.08;
       letter-spacing: 1px;
       color: var(--orange-bright);
       text-shadow: 0 0 18px rgba(255, 140, 43, 0.5);
@@ -114,7 +114,6 @@
       text-transform: uppercase;
     }
 
-    /* Node Card */
     .node-card {
       background: var(--bg-panel);
       border: 1px solid var(--border-dim);
@@ -151,19 +150,18 @@
 
     .node-info h3 {
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       letter-spacing: 0.8px;
       color: #fff;
     }
 
     .node-info p {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
-    /* Features List */
     .features-box {
       background: var(--bg-panel);
       border: 1px solid var(--border-dim);
@@ -195,7 +193,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--orange-bright);
       font-size: 1.25rem;
       flex-shrink: 0;
     }
@@ -215,17 +212,17 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding-top: 6px;
+      padding-top: 10px;
       border-top: 1px solid rgba(255, 140, 43, 0.2);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       color: var(--text-muted);
       text-transform: uppercase;
     }
 
     .supported-games span {
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 6px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 140, 43, 0.25);
@@ -235,15 +232,16 @@
     .plans-section {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
+      min-width: 0;
     }
 
     .section-header {
-      animation: fadeDown 0.9s ease forwards;
+      animation: fadeDown 0.8s ease forwards;
     }
 
     .section-header .subtitle {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       letter-spacing: 3px;
       color: var(--text-muted);
       text-transform: uppercase;
@@ -251,7 +249,7 @@
 
     .section-header h2 {
       font-family: 'Orbitron', sans-serif;
-      font-size: 2rem;
+      font-size: 1.95rem;
       letter-spacing: 1.2px;
       margin-top: 4px;
     }
@@ -261,26 +259,25 @@
       text-shadow: 0 0 18px rgba(255, 140, 43, 0.45);
     }
 
-    /* Pricing Grid */
+    /* FIXED 3x2 WIDE PRICING GRID */
     .plans-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
     }
 
     .plan-card {
       position: relative;
-      background: linear-gradient(180deg, rgba(28, 17, 11, 0.82) 0%, rgba(13, 8, 6, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(28, 17, 11, 0.85) 0%, rgba(13, 8, 6, 0.94) 100%);
       border: 1px solid var(--border-dim);
       border-radius: 16px;
-      padding: 26px 14px 20px;
+      padding: 30px 20px 22px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       backdrop-filter: blur(12px);
       transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-      cursor: pointer;
       overflow: hidden;
     }
 
@@ -295,26 +292,23 @@
     }
 
     .plan-card:hover {
-      transform: translateY(-10px) scale(1.02);
+      transform: translateY(-6px);
       border-color: var(--orange-bright);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 28px rgba(255, 140, 43, 0.35);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), 0 0 26px rgba(255, 140, 43, 0.32);
     }
 
     .plan-card:hover::before {
       opacity: 1;
     }
 
-    /* Popular Card */
     .plan-card.popular {
       border: 2px solid var(--orange-glow);
-      box-shadow: 0 0 30px rgba(255, 140, 43, 0.32);
-      background: linear-gradient(180deg, rgba(50, 26, 12, 0.88) 0%, rgba(18, 10, 6, 0.95) 100%);
-      transform: scale(1.03);
+      box-shadow: 0 0 28px rgba(255, 140, 43, 0.3);
+      background: linear-gradient(180deg, rgba(50, 26, 12, 0.9) 0%, rgba(18, 10, 6, 0.96) 100%);
     }
 
     .plan-card.popular:hover {
-      transform: translateY(-10px) scale(1.05);
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65), 0 0 38px rgba(255, 140, 43, 0.55);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65), 0 0 36px rgba(255, 140, 43, 0.5);
     }
 
     .popular-badge {
@@ -325,9 +319,9 @@
       background: linear-gradient(90deg, var(--orange-deep), var(--orange-bright));
       color: #090605;
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.62rem;
+      font-size: 0.66rem;
       font-weight: 800;
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 0 0 10px 10px;
       letter-spacing: 0.8px;
       white-space: nowrap;
@@ -335,33 +329,34 @@
     }
 
     .ram-badge {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       color: var(--orange-bright);
       border: 1px solid rgba(255, 140, 43, 0.5);
       background: rgba(255, 140, 43, 0.12);
-      padding: 3px 10px;
+      padding: 3px 12px;
       border-radius: 6px;
-      margin-top: 8px;
+      margin-top: 6px;
       margin-bottom: 10px;
     }
 
     .plan-ram {
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 800;
       color: #fff;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      white-space: nowrap;
     }
 
     .spec-list {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 22px;
-      font-size: 0.95rem;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 1rem;
       font-weight: 600;
       color: #e8ddd4;
       border-top: 1px solid rgba(255, 140, 43, 0.18);
@@ -373,20 +368,22 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
+      white-space: nowrap;
     }
 
     .price {
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       font-weight: 800;
       color: #fff;
       margin-bottom: 18px;
+      white-space: nowrap;
     }
 
     .price span {
       font-family: 'Rajdhani', sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       font-weight: 500;
       color: var(--text-muted);
     }
@@ -395,17 +392,18 @@
     .btn-order {
       position: relative;
       width: 100%;
-      padding: 10px 12px;
+      padding: 12px 16px;
       border-radius: 999px;
       border: 1.5px solid var(--orange-glow);
-      background: rgba(255, 140, 43, 0.08);
+      background: rgba(255, 140, 43, 0.1);
       color: #fff;
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.8px;
       cursor: pointer;
       overflow: hidden;
+      white-space: nowrap;
       transition: all 0.3s ease;
     }
 
@@ -416,7 +414,7 @@
     }
 
     .btn-order:active {
-      transform: scale(0.95);
+      transform: scale(0.96);
     }
 
     .plan-card.popular .btn-order {
@@ -458,7 +456,7 @@
     .trust-items {
       display: flex;
       flex-wrap: wrap;
-      gap: 26px;
+      gap: 24px;
     }
 
     .trust-item {
@@ -468,7 +466,7 @@
     }
 
     .trust-item .icon {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       color: var(--orange-bright);
     }
 
@@ -486,6 +484,7 @@
       display: flex;
       align-items: center;
       gap: 18px;
+      flex-wrap: wrap;
     }
 
     .cta-text h4 {
@@ -513,6 +512,7 @@
       font-weight: 800;
       letter-spacing: 1px;
       cursor: pointer;
+      white-space: nowrap;
       box-shadow: 0 0 24px rgba(255, 140, 43, 0.45);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
@@ -522,11 +522,21 @@
       box-shadow: 0 0 32px rgba(255, 140, 43, 0.75);
     }
 
-    /* ORDER MODAL */
+    /* FOOTER COPYRIGHT */
+    .copyright-footer {
+      text-align: center;
+      margin-top: 22px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 1.8px;
+      color: rgba(201, 184, 170, 0.72);
+    }
+
+    /* MODALS */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(5, 3, 2, 0.82);
+      background: rgba(5, 3, 2, 0.84);
       backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
@@ -562,24 +572,25 @@
 
     .modal-close {
       position: absolute;
-      top: 16px;
+      top: 14px;
       right: 18px;
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       cursor: pointer;
-      transition: color 0.2s;
+      transition: color 0.2s, transform 0.2s;
     }
 
     .modal-close:hover {
       color: var(--orange-bright);
+      transform: rotate(90deg);
     }
 
     .modal-box h3 {
       font-family: 'Orbitron', sans-serif;
       color: var(--orange-bright);
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       margin-bottom: 6px;
     }
 
@@ -617,6 +628,68 @@
       border-color: var(--orange-bright);
     }
 
+    /* SOCIAL MENU BUTTONS (JOIN KRAFTON HOST) */
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .social-btn {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.8px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .social-btn:active {
+      transform: scale(0.97);
+    }
+
+    .social-btn.discord {
+      background: linear-gradient(135deg, #5865F2, #3b46c4);
+      border: 1px solid rgba(135, 148, 255, 0.6);
+      box-shadow: 0 6px 20px rgba(88, 101, 242, 0.35);
+    }
+
+    .social-btn.discord:hover {
+      box-shadow: 0 8px 28px rgba(88, 101, 242, 0.65);
+    }
+
+    .social-btn.youtube {
+      background: linear-gradient(135deg, #FF0000, #b80000);
+      border: 1px solid rgba(255, 100, 100, 0.6);
+      box-shadow: 0 6px 20px rgba(255, 0, 0, 0.35);
+    }
+
+    .social-btn.youtube:hover {
+      box-shadow: 0 8px 28px rgba(255, 0, 0, 0.65);
+    }
+
+    .social-btn span {
+      display: block;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
     .toast {
       position: fixed;
       bottom: 24px;
@@ -643,20 +716,18 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Responsive */
-    @media (max-width: 1200px) {
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
       .hero-grid { grid-template-columns: 1fr; }
-      .plans-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
-    @media (max-width: 700px) {
-      .plans-grid { grid-template-columns: repeat(2, 1fr); }
-      .plan-card.popular { transform: none; }
-      .section-header h2 { font-size: 1.5rem; }
+    @media (max-width: 820px) {
+      .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 520px) {
       .plans-grid { grid-template-columns: 1fr; }
+      .section-header h2 { font-size: 1.45rem; }
       .bottom-bar { flex-direction: column; align-items: flex-start; }
     }
   </style>
@@ -671,7 +742,7 @@
       <aside class="sidebar">
         <div class="brand">
           <div class="logo-icon">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffb347" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffb347" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="12 2 22 7 22 17 12 22 2 17 2 7 12 2"></polygon>
               <polyline points="2 7 12 12 22 7"></polyline>
               <line x1="12" y1="22" x2="12" y2="12"></line>
@@ -779,14 +850,50 @@
           <h4>READY TO PLAY?</h4>
           <p>START YOUR SERVER TODAY</p>
         </div>
-        <button class="btn-join ripple-btn" onclick="openModal('8GB RAM', '150% CPU', '40GB NVMe', '₹90')">
+        <button class="btn-join ripple-btn" onclick="openSocialModal()">
           JOIN KRAFTON HOST →
         </button>
       </div>
     </footer>
+
+    <!-- COPYRIGHT -->
+    <div class="copyright-footer">
+      © 2027 KRAFTONHOST | POWERED BY RRXSTUDIOS
+    </div>
   </div>
 
-  <!-- INTERACTIVE ORDER MODAL -->
+  <!-- JOIN KRAFTON HOST SOCIAL MENU MODAL -->
+  <div class="modal-overlay" id="socialModal">
+    <div class="modal-box" style="text-align: center;">
+      <button class="modal-close" onclick="closeSocialModal()">&times;</button>
+      <h3>JOIN KRAFTON HOST</h3>
+      <p style="color: var(--text-muted); font-size: 0.92rem;">Connect with our community & stay updated!</p>
+
+      <div class="social-links">
+        <a href="https://discord.gg/49kzz24DUz" target="_blank" rel="noopener noreferrer" class="social-btn discord ripple-btn">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          <div style="text-align: left;">
+            JOIN DISCORD
+            <span>Get support, offers & server news</span>
+          </div>
+        </a>
+
+        <a href="http://www.youtube.com/@KRAFTOHOST" target="_blank" rel="noopener noreferrer" class="social-btn youtube ripple-btn">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          <div style="text-align: left;">
+            YOUTUBE CHANNEL
+            <span>Tutorials, showcases & updates</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER MODAL -->
   <div class="modal-overlay" id="orderModal">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal()">&times;</button>
@@ -867,19 +974,28 @@
       btn.appendChild(circle);
     });
 
-    // Modal Controls
+    // Social Menu Modal
+    const socialModal = document.getElementById('socialModal');
+    function openSocialModal() {
+      socialModal.classList.add('active');
+    }
+    function closeSocialModal() {
+      socialModal.classList.remove('active');
+    }
+    socialModal.addEventListener('click', (e) => {
+      if (e.target === socialModal) closeSocialModal();
+    });
+
+    // Order Modal
     const modal = document.getElementById('orderModal');
     const modalSummary = document.getElementById('modalSummary');
-
     function openModal(ram, cpu, disk, price) {
       modalSummary.innerHTML = `<strong>${ram}</strong> • ${cpu} • ${disk} — <span style="color:var(--orange-bright)">${price}/Month</span>`;
       modal.classList.add('active');
     }
-
     function closeModal() {
       modal.classList.remove('active');
     }
-
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeModal();
     });
