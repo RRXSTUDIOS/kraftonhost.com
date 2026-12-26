@@ -1,7 +1,8 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Krafton Host | Premium Minecraft & Game Server Hosting</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,12 +25,17 @@
       box-sizing: border-box;
     }
 
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       background-color: var(--bg-dark);
       color: var(--text-main);
       font-family: 'Rajdhani', sans-serif;
       min-height: 100vh;
-      overflow-x: hidden;
       background-image:
         radial-gradient(circle at 18% 20%, rgba(255, 120, 20, 0.22) 0%, transparent 45%),
         radial-gradient(circle at 85% 15%, rgba(255, 160, 60, 0.16) 0%, transparent 40%),
@@ -52,6 +58,7 @@
       position: relative;
       z-index: 1;
       max-width: 1360px;
+      width: 100%;
       margin: 0 auto;
       padding: 32px 24px 28px;
     }
@@ -62,6 +69,7 @@
       grid-template-columns: 300px 1fr;
       gap: 32px;
       align-items: start;
+      width: 100%;
     }
 
     /* LEFT SIDEBAR */
@@ -69,6 +77,7 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
+      min-width: 0;
     }
 
     .brand {
@@ -147,6 +156,10 @@
     .flag-fr .blue { background: #0055A4; }
     .flag-fr .white { background: #fff; }
     .flag-fr .red { background: #EF4135; }
+
+    .node-info {
+      min-width: 0;
+    }
 
     .node-info h3 {
       font-family: 'Orbitron', sans-serif;
@@ -234,6 +247,7 @@
       flex-direction: column;
       gap: 22px;
       min-width: 0;
+      width: 100%;
     }
 
     .section-header {
@@ -252,6 +266,7 @@
       font-size: 1.95rem;
       letter-spacing: 1.2px;
       margin-top: 4px;
+      word-wrap: break-word;
     }
 
     .section-header h2 span {
@@ -264,6 +279,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
+      width: 100%;
     }
 
     .plan-card {
@@ -279,6 +295,7 @@
       backdrop-filter: blur(12px);
       transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
       overflow: hidden;
+      width: 100%;
     }
 
     .plan-card::before {
@@ -388,7 +405,7 @@
       color: var(--text-muted);
     }
 
-    /* Animated Button with Ripple */
+    /* Get Started Button (Disabled for now, still visible) */
     .btn-order {
       position: relative;
       width: 100%;
@@ -401,20 +418,11 @@
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.8px;
-      cursor: pointer;
+      cursor: not-allowed;
       overflow: hidden;
       white-space: nowrap;
+      opacity: 0.8;
       transition: all 0.3s ease;
-    }
-
-    .btn-order:hover {
-      background: linear-gradient(90deg, var(--orange-deep), var(--orange-bright));
-      color: #090605;
-      box-shadow: 0 0 20px rgba(255, 140, 43, 0.6);
-    }
-
-    .btn-order:active {
-      transform: scale(0.96);
     }
 
     .plan-card.popular .btn-order {
@@ -451,6 +459,7 @@
       justify-content: space-between;
       gap: 20px;
       backdrop-filter: blur(12px);
+      width: 100%;
     }
 
     .trust-items {
@@ -468,6 +477,7 @@
     .trust-item .icon {
       font-size: 1.3rem;
       color: var(--orange-bright);
+      flex-shrink: 0;
     }
 
     .trust-item h5 {
@@ -530,9 +540,11 @@
       font-size: 0.72rem;
       letter-spacing: 1.8px;
       color: rgba(201, 184, 170, 0.72);
+      padding: 0 8px;
+      word-wrap: break-word;
     }
 
-    /* MODALS */
+    /* MODAL */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -559,7 +571,7 @@
       background: linear-gradient(160deg, #1d120c, #0c0705);
       border: 1.5px solid var(--orange-glow);
       border-radius: 20px;
-      padding: 28px;
+      padding: 28px 22px;
       box-shadow: 0 0 45px rgba(255, 140, 43, 0.35);
       transform: scale(0.85) translateY(20px);
       transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -594,41 +606,7 @@
       margin-bottom: 6px;
     }
 
-    .modal-summary {
-      background: rgba(255, 140, 43, 0.1);
-      border: 1px solid rgba(255, 140, 43, 0.3);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin: 14px 0 18px;
-      font-size: 1rem;
-      font-weight: 600;
-    }
-
-    .modal-box label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .modal-box input, .modal-box select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-dim);
-      background: rgba(0, 0, 0, 0.55);
-      color: #fff;
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 1rem;
-      margin-bottom: 14px;
-      outline: none;
-    }
-
-    .modal-box input:focus, .modal-box select:focus {
-      border-color: var(--orange-bright);
-    }
-
-    /* SOCIAL MENU BUTTONS (JOIN KRAFTON HOST) */
+    /* SOCIAL MENU BUTTONS */
     .social-links {
       display: flex;
       flex-direction: column;
@@ -641,14 +619,14 @@
       overflow: hidden;
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 15px 18px;
+      gap: 14px;
+      padding: 14px 16px;
       border-radius: 14px;
       text-decoration: none;
       color: #fff;
       font-family: 'Orbitron', sans-serif;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       letter-spacing: 0.8px;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
@@ -692,22 +670,25 @@
 
     .toast {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 100px);
       background: linear-gradient(90deg, var(--orange-deep), var(--orange-bright));
       color: #090605;
       font-weight: 700;
-      padding: 12px 22px;
+      padding: 12px 20px;
       border-radius: 10px;
       box-shadow: 0 10px 25px rgba(255, 140, 43, 0.45);
-      transform: translateY(100px);
       opacity: 0;
       transition: all 0.35s ease;
       z-index: 200;
+      max-width: 90vw;
+      text-align: center;
+      font-size: 0.9rem;
     }
 
     .toast.show {
-      transform: translateY(0);
+      transform: translate(-50%, 0);
       opacity: 1;
     }
 
@@ -716,7 +697,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Responsive Breakpoints */
+    /* Responsive Breakpoints (Desktop untouched) */
     @media (max-width: 1120px) {
       .hero-grid { grid-template-columns: 1fr; }
     }
@@ -725,10 +706,97 @@
       .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 520px) {
-      .plans-grid { grid-template-columns: 1fr; }
-      .section-header h2 { font-size: 1.45rem; }
-      .bottom-bar { flex-direction: column; align-items: flex-start; }
+    /* Full Mobile Optimization */
+    @media (max-width: 600px) {
+      .container {
+        padding: 18px 14px 22px;
+      }
+
+      .hero-grid {
+        gap: 20px;
+      }
+
+      .logo-icon {
+        width: 52px;
+        height: 52px;
+      }
+
+      .brand-text h1 {
+        font-size: 1.4rem;
+      }
+
+      .brand-text span {
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+      }
+
+      .section-header {
+        text-align: center;
+      }
+
+      .section-header .subtitle {
+        font-size: 0.78rem;
+        letter-spacing: 2px;
+      }
+
+      .section-header h2 {
+        font-size: 1.32rem;
+        line-height: 1.25;
+      }
+
+      .plans-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .plan-card {
+        padding: 28px 16px 20px;
+      }
+
+      .bottom-bar {
+        margin-top: 22px;
+        padding: 16px 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+      }
+
+      .trust-items {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 10px;
+      }
+
+      .trust-item h5 {
+        font-size: 0.88rem;
+      }
+
+      .trust-item p {
+        font-size: 0.74rem;
+      }
+
+      .cta-box {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+        width: 100%;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 140, 43, 0.2);
+      }
+
+      .btn-join {
+        width: 100%;
+        text-align: center;
+        padding: 13px 18px;
+        font-size: 0.78rem;
+      }
+
+      .copyright-footer {
+        font-size: 0.62rem;
+        letter-spacing: 1px;
+        line-height: 1.5;
+      }
     }
   </style>
 </head>
@@ -742,7 +810,7 @@
       <aside class="sidebar">
         <div class="brand">
           <div class="logo-icon">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffb347" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffb347" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="12 2 22 7 22 17 12 22 2 17 2 7 12 2"></polygon>
               <polyline points="2 7 12 12 22 7"></polyline>
               <line x1="12" y1="22" x2="12" y2="12"></line>
@@ -871,7 +939,7 @@
 
       <div class="social-links">
         <a href="https://discord.gg/49kzz24DUz" target="_blank" rel="noopener noreferrer" class="social-btn discord ripple-btn">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;">
             <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
           </svg>
           <div style="text-align: left;">
@@ -881,7 +949,7 @@
         </a>
 
         <a href="http://www.youtube.com/@KRAFTOHOST" target="_blank" rel="noopener noreferrer" class="social-btn youtube ripple-btn">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;">
             <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
           </svg>
           <div style="text-align: left;">
@@ -890,38 +958,6 @@
           </div>
         </a>
       </div>
-    </div>
-  </div>
-
-  <!-- ORDER MODAL -->
-  <div class="modal-overlay" id="orderModal">
-    <div class="modal-box">
-      <button class="modal-close" onclick="closeModal()">&times;</button>
-      <h3>DEPLOY YOUR SERVER</h3>
-      <p style="color: var(--text-muted); font-size: 0.9rem;">Configure your Minecraft / Game server below.</p>
-
-      <div class="modal-summary" id="modalSummary"></div>
-
-      <form onsubmit="submitOrder(event)">
-        <label>Server Name</label>
-        <input type="text" id="serverName" placeholder="e.g. My Survival SMP" required />
-
-        <label>Game / Software</label>
-        <select id="gameSelect">
-          <option>Minecraft Java (Paper / Spigot)</option>
-          <option>Minecraft Bedrock Edition</option>
-          <option>Minecraft Modded (Forge / Fabric)</option>
-          <option>Rust Dedicated Server</option>
-          <option>ARK: Survival Evolved</option>
-        </select>
-
-        <label>Your Email or Discord Tag</label>
-        <input type="text" id="contactInfo" placeholder="you@example.com or @username" required />
-
-        <button type="submit" class="btn-join ripple-btn" style="width: 100%; margin-top: 6px;">
-          CONFIRM & DEPLOY →
-        </button>
-      </form>
     </div>
   </div>
 
@@ -950,7 +986,7 @@
           <div class="spec-item">💿 ${p.disk}</div>
         </div>
         <div class="price">${p.price}<span>/Month</span></div>
-        <button class="btn-order ripple-btn" onclick="openModal('${p.ram}', '${p.cpu}', '${p.disk}', '${p.price}')">
+        <button class="btn-order" disabled aria-disabled="true">
           GET STARTED →
         </button>
       `;
@@ -985,28 +1021,6 @@
     socialModal.addEventListener('click', (e) => {
       if (e.target === socialModal) closeSocialModal();
     });
-
-    // Order Modal
-    const modal = document.getElementById('orderModal');
-    const modalSummary = document.getElementById('modalSummary');
-    function openModal(ram, cpu, disk, price) {
-      modalSummary.innerHTML = `<strong>${ram}</strong> • ${cpu} • ${disk} — <span style="color:var(--orange-bright)">${price}/Month</span>`;
-      modal.classList.add('active');
-    }
-    function closeModal() {
-      modal.classList.remove('active');
-    }
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-
-    function submitOrder(e) {
-      e.preventDefault();
-      const name = document.getElementById('serverName').value;
-      closeModal();
-      showToast(`🚀 "${name}" deployment request received!`);
-      e.target.reset();
-    }
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
